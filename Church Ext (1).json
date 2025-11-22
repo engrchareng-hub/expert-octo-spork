@@ -1,0 +1,1134 @@
+{
+  "name": "Church Ext",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1GcW965pg4C--p-Mb6a5FRx450dvzCQIuELv4J1aJJMQ",
+          "mode": "list",
+          "cachedResultName": "RAW DATA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GcW965pg4C--p-Mb6a5FRx450dvzCQIuELv4J1aJJMQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1566871410,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GcW965pg4C--p-Mb6a5FRx450dvzCQIuELv4J1aJJMQ/edit#gid=1566871410"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -224,
+        0
+      ],
+      "id": "b655f46e-59f2-4b61-b49b-918d049bc93c",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "pul0JExBAB7f8NbD",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4.1-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=Analyze the following weekly lesson data from {{ $json.week_range }}:\n\n```json\n{{ JSON.stringify($json.rows, null, 2) }}\n\nNow group the data as this. Be it Strictly Following this Format\n\nthen after,\nex.\n\n\nComitang\nTeacher:\nDate:\nLesson: \nAttendance :\n\nDo this for the different areas if they are present (Linao, Osmena, Mangolago, Bertese, Comitang, Others), if they are not present. Put the area and under it is Record Not Available\n\nThen at the end. Analyze the Notes and summarize it all and what area needs it or whatever they need in the specific area. Make it like a reminder type and more appealing. Do not put additional advice or what. Just be straight to the point but not too casual.\n\nStart it with\n\nReminder!\n"
+            }
+          ]
+        },
+        "simplify": false,
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
+      "position": [
+        176,
+        720
+      ],
+      "id": "9967bfa6-adc5-45e1-8aad-fa1a8b84febe",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "26RHLooOE4eDc1Oj",
+          "name": "Demo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "98029cfb-dd4c-448e-a4e3-f820fc1cbafd",
+              "leftValue": "={{ $json.AREA }}",
+              "rightValue": "Comitang",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        256,
+        -496
+      ],
+      "id": "d013e4f5-fb7d-41ca-8079-d069ec96ac7b",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "98029cfb-dd4c-448e-a4e3-f820fc1cbafd",
+              "leftValue": "={{ $json.AREA }}",
+              "rightValue": "Osmeña",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        256,
+        -336
+      ],
+      "id": "f0a0f806-9771-45ff-aa82-98b6db543e03",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "98029cfb-dd4c-448e-a4e3-f820fc1cbafd",
+              "leftValue": "={{ $json.AREA }}",
+              "rightValue": "Bertese",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        256,
+        0
+      ],
+      "id": "751829f0-4407-4cb1-8123-1f6043a6e2e7",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Sort items by timestamp (assuming your sheet has a column named \"Timestamp\")\n// and return only the latest one.\n\nitems.sort((a, b) => {\n  const t1 = new Date(a.json.Timestamp || 0).getTime();\n  const t2 = new Date(b.json.Timestamp || 0).getTime();\n  return t2 - t1; // descending order\n});\n\n// Return only the first (most recent) item\nreturn [items[0]];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -16,
+        0
+      ],
+      "id": "8f346452-a8fd-485c-a2f9-5dd53371b352",
+      "name": "Get Latest Row"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "98029cfb-dd4c-448e-a4e3-f820fc1cbafd",
+              "leftValue": "={{ $json.AREA }}",
+              "rightValue": "Linao",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        256,
+        -160
+      ],
+      "id": "796e9f37-cedf-456f-8c49-0ea4b0660944",
+      "name": "If3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "98029cfb-dd4c-448e-a4e3-f820fc1cbafd",
+              "leftValue": "={{ $json.AREA }}",
+              "rightValue": "Mangolago",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        256,
+        160
+      ],
+      "id": "b18fc99e-ff17-4aef-b88a-9e91337b2da1",
+      "name": "If4"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "98029cfb-dd4c-448e-a4e3-f820fc1cbafd",
+              "leftValue": "={{ $json.AREA }}",
+              "rightValue": "Others",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        256,
+        320
+      ],
+      "id": "81d5bb1f-58ae-42b4-949c-1ad022f20e05",
+      "name": "If5"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1SlOlEsExDsqw3ELYBfcOmmn9_6F-EIW0jZzeBugoPf4",
+          "mode": "list",
+          "cachedResultName": "Grouped Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SlOlEsExDsqw3ELYBfcOmmn9_6F-EIW0jZzeBugoPf4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1802760955,
+          "mode": "list",
+          "cachedResultName": "Comitang",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SlOlEsExDsqw3ELYBfcOmmn9_6F-EIW0jZzeBugoPf4/edit#gid=1802760955"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Teacher's Name": "={{ $json['Teacher\\'s Name/Substitute Teacher\\'s Name'] }}",
+            "Date": "={{ new Date(($json.DATE - 25569) * 86400 * 1000).toISOString().slice(0,10) }}\n",
+            "Lesson": "={{ $json.LESSON }}",
+            "Attendance": "={{ $json.ATTENDANCE }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Teacher's Name",
+              "displayName": "Teacher's Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lesson",
+              "displayName": "Lesson",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Attendance",
+              "displayName": "Attendance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        512,
+        -512
+      ],
+      "id": "f9f0fd71-f1ce-49b9-9101-5fed7c7c0819",
+      "name": "Comitang",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZzHCcK5tWPeT8zmn",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1SlOlEsExDsqw3ELYBfcOmmn9_6F-EIW0jZzeBugoPf4",
+          "mode": "list",
+          "cachedResultName": "Grouped Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SlOlEsExDsqw3ELYBfcOmmn9_6F-EIW0jZzeBugoPf4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Linao",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SlOlEsExDsqw3ELYBfcOmmn9_6F-EIW0jZzeBugoPf4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Teacher's Name": "={{ $json['Teacher\\'s Name/Substitute Teacher\\'s Name'] }}",
+            "Date": "={{ new Date(($json.DATE - 25569) * 86400 * 1000).toISOString().slice(0,10) }}\n",
+            "Lesson": "={{ $json.LESSON }}",
+            "Attendance": "={{ $json.ATTENDANCE }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Teacher's Name",
+              "displayName": "Teacher's Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lesson",
+              "displayName": "Lesson",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Attendance",
+              "displayName": "Attendance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        512,
+        -176
+      ],
+      "id": "f2f77b4b-7b99-4d88-9c9b-b6a1d2eab3a2",
+      "name": "Linao",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZzHCcK5tWPeT8zmn",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1SlOlEsExDsqw3ELYBfcOmmn9_6F-EIW0jZzeBugoPf4",
+          "mode": "list",
+          "cachedResultName": "Grouped Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SlOlEsExDsqw3ELYBfcOmmn9_6F-EIW0jZzeBugoPf4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 245031678,
+          "mode": "list",
+          "cachedResultName": "Bertese",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SlOlEsExDsqw3ELYBfcOmmn9_6F-EIW0jZzeBugoPf4/edit#gid=245031678"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Teacher's Name": "={{ $json['Teacher\\'s Name/Substitute Teacher\\'s Name'] }}",
+            "Date": "={{ new Date(($json.DATE - 25569) * 86400 * 1000).toISOString().slice(0,10) }}\n",
+            "Lesson": "={{ $json.LESSON }}",
+            "Attendance": "={{ $json.ATTENDANCE }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Teacher's Name",
+              "displayName": "Teacher's Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lesson",
+              "displayName": "Lesson",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Attendance",
+              "displayName": "Attendance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        512,
+        -16
+      ],
+      "id": "d0820ca3-c56a-48df-bf30-dae5be3725a0",
+      "name": "Bertese",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZzHCcK5tWPeT8zmn",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1SlOlEsExDsqw3ELYBfcOmmn9_6F-EIW0jZzeBugoPf4",
+          "mode": "list",
+          "cachedResultName": "Grouped Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SlOlEsExDsqw3ELYBfcOmmn9_6F-EIW0jZzeBugoPf4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1908744608,
+          "mode": "list",
+          "cachedResultName": "Osmeña",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SlOlEsExDsqw3ELYBfcOmmn9_6F-EIW0jZzeBugoPf4/edit#gid=1908744608"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Teacher's Name": "={{ $json['Teacher\\'s Name/Substitute Teacher\\'s Name'] }}",
+            "Date": "={{ new Date(($json.DATE - 25569) * 86400 * 1000).toISOString().slice(0,10) }}\n",
+            "Lesson": "={{ $json.LESSON }}",
+            "Attendance": "={{ $json.ATTENDANCE }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Teacher's Name",
+              "displayName": "Teacher's Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lesson",
+              "displayName": "Lesson",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Attendance",
+              "displayName": "Attendance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        512,
+        -352
+      ],
+      "id": "302c40cb-4738-4bea-b24e-f8a9fe0bfa56",
+      "name": "Osmena",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZzHCcK5tWPeT8zmn",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1SlOlEsExDsqw3ELYBfcOmmn9_6F-EIW0jZzeBugoPf4",
+          "mode": "list",
+          "cachedResultName": "Grouped Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SlOlEsExDsqw3ELYBfcOmmn9_6F-EIW0jZzeBugoPf4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1941048117,
+          "mode": "list",
+          "cachedResultName": "Mangolago",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SlOlEsExDsqw3ELYBfcOmmn9_6F-EIW0jZzeBugoPf4/edit#gid=1941048117"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Teacher's Name": "={{ $json['Teacher\\'s Name/Substitute Teacher\\'s Name'] }}",
+            "Date": "={{ new Date(($json.DATE - 25569) * 86400 * 1000).toISOString().slice(0,10) }}\n",
+            "Lesson": "={{ $json.LESSON }}",
+            "Attendance": "={{ $json.ATTENDANCE }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Teacher's Name",
+              "displayName": "Teacher's Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lesson",
+              "displayName": "Lesson",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Attendance",
+              "displayName": "Attendance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        512,
+        144
+      ],
+      "id": "ad1545d6-86a7-4e32-8544-a7a19613b78d",
+      "name": "Mangolago",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZzHCcK5tWPeT8zmn",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1SlOlEsExDsqw3ELYBfcOmmn9_6F-EIW0jZzeBugoPf4",
+          "mode": "list",
+          "cachedResultName": "Grouped Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SlOlEsExDsqw3ELYBfcOmmn9_6F-EIW0jZzeBugoPf4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 819047155,
+          "mode": "list",
+          "cachedResultName": "Others",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SlOlEsExDsqw3ELYBfcOmmn9_6F-EIW0jZzeBugoPf4/edit#gid=819047155"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Teacher's Name": "={{ $json['Teacher\\'s Name/Substitute Teacher\\'s Name'] }}",
+            "Date": "={{ new Date(($json.DATE - 25569) * 86400 * 1000).toISOString().slice(0,10) }}\n",
+            "Lesson": "={{ $json.LESSON }}",
+            "Attendance": "={{ $json.ATTENDANCE }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Teacher's Name",
+              "displayName": "Teacher's Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lesson",
+              "displayName": "Lesson",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Attendance",
+              "displayName": "Attendance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        512,
+        304
+      ],
+      "id": "0f25394e-314a-412d-9712-7ebc5f268442",
+      "name": "Others",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZzHCcK5tWPeT8zmn",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// --- Get all rows from previous node\nconst items = $input.all();\n\n// --- Helper: Convert Google serial or ISO string to JS Date\nfunction toDate(value) {\n  if (!value) return null;\n  if (typeof value === \"number\") {\n    // Convert from Google Sheets serial number (days since 1899-12-30)\n    return new Date((value - 25569) * 86400 * 1000);\n  }\n  return new Date(value);\n}\n\n// --- Helper: Convert to Philippine Time (UTC+8)\nfunction toPHT(date) {\n  return new Date(date.toLocaleString(\"en-US\", { timeZone: \"Asia/Manila\" }));\n}\n\n// --- Helper: Format date to MMM-DD-YYYY\nfunction fmt(date) {\n  const d = new Date(date);\n  return d\n    .toLocaleDateString(\"en-US\", {\n      timeZone: \"Asia/Manila\",\n      month: \"short\",\n      day: \"2-digit\",\n      year: \"numeric\",\n    })\n    .replace(/ /g, \"-\")\n    .replace(\",\", \"\");\n}\n\n// --- Step 1: Convert and filter valid rows\nconst parsed = items\n  .map((item) => {\n    const d = toDate(item.json.DATE);\n    if (!d) return null;\n    const local = toPHT(d);\n    return { ...item.json, _date: local };\n  })\n  .filter(Boolean)\n  .sort((a, b) => a._date - b._date);\n\nif (parsed.length === 0) {\n  return [{ json: { error: \"No valid DATE entries found.\" } }];\n}\n\n// --- Step 2: Get the latest DATE and compute its week (Monday–Sunday)\nconst latestDate = parsed[parsed.length - 1]._date;\nconst refDay = latestDate.getDay(); // Sunday=0, Monday=1, ..., Saturday=6\nconst mondayOffset = refDay === 0 ? -6 : 1 - refDay;\nconst sundayOffset = mondayOffset + 6;\n\nconst monday = new Date(latestDate.getTime() + mondayOffset * 86400 * 1000);\nconst sunday = new Date(latestDate.getTime() + sundayOffset * 86400 * 1000);\n\nconst mondayStr = fmt(monday);\nconst sundayStr = fmt(sunday);\n\n// --- Step 3: Filter rows that fall within this week’s range\nconst result = parsed.filter((r) => {\n  const date = r._date;\n  return date >= monday && date <= sunday;\n});\n\n// --- Step 4: Clean rows (convert serial to readable date)\nconst cleanedRows = result.map((r) => {\n  const { _date, ...originalData } = r;\n  return { ...originalData, DATE: fmt(r._date) };\n});\n\n// --- Step 5: Generate human-readable week label\nconst weekLabel = `Week of ${monday.toLocaleDateString(\"en-US\", {\n  timeZone: \"Asia/Manila\",\n  month: \"short\",\n  day: \"2-digit\",\n})}–${sunday.toLocaleDateString(\"en-US\", {\n  timeZone: \"Asia/Manila\",\n  month: \"short\",\n  day: \"2-digit\",\n  year: \"numeric\",\n})}`;\n\n// --- Step 6: Build and return final output\nreturn [\n  {\n    json: {\n      reference_date: fmt(latestDate),\n      week_range: `${mondayStr}_to_${sundayStr}`,\n      week_label: weekLabel,\n      dates: [mondayStr, sundayStr],\n      rows: cleanedRows,\n    },\n  },\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -96,
+        720
+      ],
+      "id": "aec911d7-9c14-4156-b5c8-4f35932b9e1b",
+      "name": "Latest Update",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "copy",
+        "fileId": {
+          "__rl": true,
+          "value": "1mxXZNejp04zk023MY0gSRoAnTKexpNeOXgFqL3qZ4Qo",
+          "mode": "list",
+          "cachedResultName": "Weekly Report Template",
+          "cachedResultUrl": "https://docs.google.com/document/d/1mxXZNejp04zk023MY0gSRoAnTKexpNeOXgFqL3qZ4Qo/edit?usp=drivesdk"
+        },
+        "name": "={{ $('Latest Update').item.json.week_label }} Summary",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        576,
+        720
+      ],
+      "id": "d79bcfe9-c06e-4649-92d9-828b1b4f2c2b",
+      "name": "Copy file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "wQaPhftHCOr5Turw",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "={{ $json.id }}",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "replaceAll",
+              "text": "{{area}}",
+              "replaceText": "={{ $('Message a model').item.json.output[0].content[0].text }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        832,
+        720
+      ],
+      "id": "f0fff746-c168-4c8a-b0a3-1d7851c3df44",
+      "name": "Update a document",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "WunBIagXOCpFWV3t",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "deleteFile",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        480,
+        496
+      ],
+      "id": "878132d5-6b86-4ea6-999c-094467ca9470",
+      "name": "Delete a file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "wQaPhftHCOr5Turw",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "searchMethod": "query",
+        "queryString": "'1WN1fYrkGdiUc-NEdZJ7RiJ5i0fsCn_F3' in parents and name contains 'Summary ' and trashed = false",
+        "filter": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        80,
+        496
+      ],
+      "id": "b7ec43ca-f711-4830-9e62-07431da6c889",
+      "name": "Search files and folders",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "wQaPhftHCOr5Turw",
+          "name": "Google Drive account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Latest Row",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Latest Update",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Search files and folders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Copy file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Comitang",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Get Latest Row": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "If4",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "If5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Osmena",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Bertese",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "Linao",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "If4": {
+      "main": [
+        [
+          {
+            "node": "Mangolago",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "If5": {
+      "main": [
+        [
+          {
+            "node": "Others",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Latest Update": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Copy file": {
+      "main": [
+        [
+          {
+            "node": "Update a document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update a document": {
+      "main": [
+        []
+      ]
+    },
+    "Delete a file": {
+      "main": [
+        []
+      ]
+    },
+    "Search files and folders": {
+      "main": [
+        [
+          {
+            "node": "Delete a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "398230a9-afad-49c1-8d63-11627038ba42",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "94b8a61712d5001194402af9f144a7ab8f636d4359aed943b58249dd39c02cb4"
+  },
+  "id": "ZFQUWWtoK4epT1wA",
+  "tags": []
+}

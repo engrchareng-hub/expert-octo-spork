@@ -1,0 +1,438 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1ms8Hg9Vh4_d8_xLlfWT0xgJwwY2GUTIufIJDnkPYPkQ",
+          "mode": "list",
+          "cachedResultName": "sample workflow",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ms8Hg9Vh4_d8_xLlfWT0xgJwwY2GUTIufIJDnkPYPkQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ms8Hg9Vh4_d8_xLlfWT0xgJwwY2GUTIufIJDnkPYPkQ/edit#gid=0"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        112
+      ],
+      "id": "690f69fb-362e-42e5-95a1-312561e0d368",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "pul0JExBAB7f8NbD",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://genaipro.vn/api/v1/max/tasks",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDIyMkFBQSIsImtpZCI6Imluc18ydmlCa3pCZzdVUUJ4eW9FTHh4WmN4Q1FWc0MiLCJ0eXAiOiJKV1QifQ.eyJhenAiOiJodHRwczovL2dlbmFpcHJvLnZuIiwiZXhwIjoxNzcxMTcwMDgyLCJpYXQiOjE3NjMzOTQwODIsImlzcyI6Imh0dHBzOi8vY2xlcmsuZ2VuYWlwcm8udm4iLCJqdGkiOiJhOWQ4ZWNiNjg2ZTNlOGJiODYzZiIsIm5iZiI6MTc2MzM5NDA3NywicHVibGljX21ldGFkYXRhIjp7ImNoYXRncHRfYWNjb3VudF9pZCI6IjI2M2E5ZGMxLTdhOWItNGRiZS04MWQzLWVhMTQ2ZDY5M2M3ZiIsInJvbGUiOiJ1c2VyIiwidXNlcl9kYl9pZCI6IjQwOTg4ZGZkLWM5NTMtNGZlYy1hYTgwLTY3NGFkODFlOGI3OSJ9LCJzdWIiOiJ1c2VyXzM1YzBINktvUU5ySFdiYkRaSGd4N1Y4RTQzZSIsInVzZXJuYW1lIjoiam9ibGFtZXJzIn0.T7UVRJJGd-Kt82NA8tEOm3YwqT11K_-uFMXCUfbTCLDnTT_q-_BNEZ1AUmHN1iVvwX7Og9vePd0dxrDHhT0Qw2dpJ4Y1o44t-ZPeFveStP4SrfzeJCGJuHGqblcpTe3ULBM6grdFHtAlwkRj5YMT_jexxTgoGvhA6WMzhk22pY35O11-MARnPOy6-Su546wiS1CfRWIS3FFSLQP3QoQ6TfrS3q0Vz6XtS3VoiX38fxXkUvFAg_rrAOdzxUiqMg83p9_kImY4SfuIQx1Ve0rxjcv_6M6-eUdQE0eEkd8mgdRs_rtUAzV3dKLyJv-A960zJ-EFSrTpOy3pGrqFby4inA"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": \"{{ $('Code in JavaScript1').item.json.doc_text_raw }}\" ,\n  \"title\": \"My Voiceover\",\n  \"voice_id\": \"{{ $json.voice_list[0].voice_id }}\",\n  \"model_id\": \"speech-2.5-hd-preview\",\n  \"language\": \"English\",\n  \"speed\": 1,\n  \"pitch\": 0,\n  \"volume\": 1,\n  \"is_clone\": false,\n  \"call_back_url\": \"\"\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        464,
+        -224
+      ],
+      "id": "9ff0b731-fb58-4637-98ae-b50d54b03211",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "url": "https://genaipro.vn/api/v1/max/voices",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDIyMkFBQSIsImtpZCI6Imluc18ydmlCa3pCZzdVUUJ4eW9FTHh4WmN4Q1FWc0MiLCJ0eXAiOiJKV1QifQ.eyJhenAiOiJodHRwczovL2dlbmFpcHJvLnZuIiwiZXhwIjoxNzcxMTcwMDgyLCJpYXQiOjE3NjMzOTQwODIsImlzcyI6Imh0dHBzOi8vY2xlcmsuZ2VuYWlwcm8udm4iLCJqdGkiOiJhOWQ4ZWNiNjg2ZTNlOGJiODYzZiIsIm5iZiI6MTc2MzM5NDA3NywicHVibGljX21ldGFkYXRhIjp7ImNoYXRncHRfYWNjb3VudF9pZCI6IjI2M2E5ZGMxLTdhOWItNGRiZS04MWQzLWVhMTQ2ZDY5M2M3ZiIsInJvbGUiOiJ1c2VyIiwidXNlcl9kYl9pZCI6IjQwOTg4ZGZkLWM5NTMtNGZlYy1hYTgwLTY3NGFkODFlOGI3OSJ9LCJzdWIiOiJ1c2VyXzM1YzBINktvUU5ySFdiYkRaSGd4N1Y4RTQzZSIsInVzZXJuYW1lIjoiam9ibGFtZXJzIn0.T7UVRJJGd-Kt82NA8tEOm3YwqT11K_-uFMXCUfbTCLDnTT_q-_BNEZ1AUmHN1iVvwX7Og9vePd0dxrDHhT0Qw2dpJ4Y1o44t-ZPeFveStP4SrfzeJCGJuHGqblcpTe3ULBM6grdFHtAlwkRj5YMT_jexxTgoGvhA6WMzhk22pY35O11-MARnPOy6-Su546wiS1CfRWIS3FFSLQP3QoQ6TfrS3q0Vz6XtS3VoiX38fxXkUvFAg_rrAOdzxUiqMg83p9_kImY4SfuIQx1Ve0rxjcv_6M6-eUdQE0eEkd8mgdRs_rtUAzV3dKLyJv-A960zJ-EFSrTpOy3pGrqFby4inA"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        192,
+        -64
+      ],
+      "id": "f91a3b3a-8a4d-4b11-b827-d8526de0372f",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "url": "=https://genaipro.vn/api/v1/max/tasks/{{$json[\"id\"]}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDIyMkFBQSIsImtpZCI6Imluc18ydmlCa3pCZzdVUUJ4eW9FTHh4WmN4Q1FWc0MiLCJ0eXAiOiJKV1QifQ.eyJhenAiOiJodHRwczovL2dlbmFpcHJvLnZuIiwiZXhwIjoxNzcxMTcwMDgyLCJpYXQiOjE3NjMzOTQwODIsImlzcyI6Imh0dHBzOi8vY2xlcmsuZ2VuYWlwcm8udm4iLCJqdGkiOiJhOWQ4ZWNiNjg2ZTNlOGJiODYzZiIsIm5iZiI6MTc2MzM5NDA3NywicHVibGljX21ldGFkYXRhIjp7ImNoYXRncHRfYWNjb3VudF9pZCI6IjI2M2E5ZGMxLTdhOWItNGRiZS04MWQzLWVhMTQ2ZDY5M2M3ZiIsInJvbGUiOiJ1c2VyIiwidXNlcl9kYl9pZCI6IjQwOTg4ZGZkLWM5NTMtNGZlYy1hYTgwLTY3NGFkODFlOGI3OSJ9LCJzdWIiOiJ1c2VyXzM1YzBINktvUU5ySFdiYkRaSGd4N1Y4RTQzZSIsInVzZXJuYW1lIjoiam9ibGFtZXJzIn0.T7UVRJJGd-Kt82NA8tEOm3YwqT11K_-uFMXCUfbTCLDnTT_q-_BNEZ1AUmHN1iVvwX7Og9vePd0dxrDHhT0Qw2dpJ4Y1o44t-ZPeFveStP4SrfzeJCGJuHGqblcpTe3ULBM6grdFHtAlwkRj5YMT_jexxTgoGvhA6WMzhk22pY35O11-MARnPOy6-Su546wiS1CfRWIS3FFSLQP3QoQ6TfrS3q0Vz6XtS3VoiX38fxXkUvFAg_rrAOdzxUiqMg83p9_kImY4SfuIQx1Ve0rxjcv_6M6-eUdQE0eEkd8mgdRs_rtUAzV3dKLyJv-A960zJ-EFSrTpOy3pGrqFby4inA"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        656,
+        -64
+      ],
+      "id": "61522c65-d20c-4cbe-99d2-fb87091153ec",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.result }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        864,
+        -64
+      ],
+      "id": "546e9c83-5ada-4d59-b90c-61d1611aab55",
+      "name": "HTTP Request3"
+    },
+    {
+      "parameters": {
+        "name": "Mwap",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1072,
+        -64
+      ],
+      "id": "b0841186-2fc7-47bd-8016-a3b45252cc75",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "wQaPhftHCOr5Turw",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -128,
+        240
+      ],
+      "id": "95f66614-520b-4fd8-bd35-8ab8eaf7ab3e",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "const { google } = require(\"googleapis\");\n\nasync function getGoogleDocBase64(docId) {\n  const auth = new google.auth.GoogleAuth({\n    keyFile: \"credentials.json\",\n    scopes: [\"https://www.googleapis.com/auth/documents.readonly\"],\n  });\n\n  const docs = google.docs({ version: \"v1\", auth: await auth.getClient() });\n\n  const doc = await docs.documents.get({ documentId: docId });\n\n  let fullText = \"\";\n  const body = doc.data.body.content;\n\n  body.forEach(el => {\n    if (el.paragraph) {\n      el.paragraph.elements.forEach(e => {\n        if (e.textRun) fullText += e.textRun.content;\n      });\n    }\n  });\n\n  const encoded = Buffer.from(fullText, \"utf8\").toString(\"base64\");\n  return encoded;\n}\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -128,
+        224
+      ],
+      "id": "60fa6aa2-94d1-43d9-a748-7265c679f6d2",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4.1-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "remove page breaks and \"\" to so the json field will not read this as parameters. This will be read as a story. do not change anything or exclude anything\n\nStuttgart, Germany. December 28th, 1943. Eight-year-old Greta Engelmann sat at the kitchen table holding a letter that made no sense. The envelope bore an American postmark, Camp Crossville, Tennessee, and censor stamps in both English and German. Inside, her father's handwriting described impossibilities. Roast turkey with bread stuffing. Mashed potatoes with real butter. Three kinds of pie. Ice cream.\nGreta reread the passages slowly, checking each word. Her father, Hauptmann Fritz Engelmann of the Afrika Korps, captured in Tunisia six months earlier, claimed to have eaten this meal on December 25th. Christmas Day. While a prisoner. In an enemy camp. The letter described the turkey as moist and tender, the potatoes as creamy, the ice cream as vanilla with chocolate sauce. Her father wrote that American guards had eaten the identical meal, sitting at adjacent tables in the same mess hall.\nFour days earlier, Greta's Christmas had consisted of turnip soup, 180 grams of black bread, and ersatz coffee made from roasted acorns. At 0200 hours on Christmas morning, RAF bombers had struck the industrial district two kilometers from her grandmother's apartment. The family spent three hours in the cellar shelter listening to explosions and anti-aircraft fire. When they emerged at dawn, smoke darkened the eastern sky. The Christmas ration distribution center had burned. No special holiday allocation would arrive.\nGreta's mother, Anna, prepared what food remained. The turnips were woody and bitter. The bread was dense, mixed with sawdust to extend the flour supply. Anna portioned it carefully: 180 grams for Greta, 200 grams for sixteen-year-old Hans, 150 grams for herself, 150 grams for Grandmother. The acorn coffee provided warmth but no nourishment. This was Christmas 1943 in Stuttgart.\nNow her father described a different reality. Turkey that he estimated weighed twenty pounds. Sufficient mashed potatoes that men took second helpings. Cranberry sauce, which Greta had never tasted and couldn't imagine. Green beans with butter. Dinner rolls, actual white flour rolls, served warm with more butter. Then dessert: pumpkin pie, apple pie, and mince pie, followed by vanilla ice cream with chocolate sauce. Her father wrote that he ate until uncomfortably full, something Greta hadn't experienced since before the war.\nShe studied the letter for evidence of forgery. The handwriting matched samples she had saved from before her father's deployment. The paper was thin but genuine, not the coarse ersatz paper used in Germany. The censor stamps appeared authentic, approved by both American military authorities and German POW representatives according to Geneva Convention protocols. Yet the content seemed designed to break morale, to make German families believe their soldiers lived better as prisoners than free civilians at home.\nGreta calculated the calories. Conservative estimates: turkey, perhaps 400 grams of meat, approximately 800 calories. Mashed potatoes with butter, 300 calories. Vegetables, 100 calories. Bread rolls, 200 calories. Three kinds of pie, at least 300 calories per slice if American portions matched their reputation for excess, totaling 900 calories. Ice cream, perhaps 200 calories. Total: 2,500 calories in one meal.\nHer entire family's Christmas ration combined totaled approximately 1,200 calories. Her father claimed to have consumed more than double that amount in a single sitting. The mathematics made the letter either a cruel fabrication or evidence that Germany's understanding of American capacity was catastrophically wrong.\nAnna stood at the stove, watching her daughter read. She said nothing. When Greta looked up, her mother's expression was unreadable. Careful. Controlled. Anna Engelmann had worked before the war in an import business, handling trade documentation between German and American firms. She understood production figures and industrial capacity in ways most civilians did not. But she remained silent.\nGrandmother was less restrained. \"American propaganda,\" she announced from her chair near the stove, seeking warmth. \"They force our men to write lies. Psychological warfare. Your father is probably starving, forced to describe abundance to demoralize us.\" Her voice carried absolute certainty. The Americans were weak, chaotic, incapable of organization. Everyone knew this. The newspapers confirmed it daily. German forces were retreating strategically, trading space for time, preparing the final offensive that would drive the Allies back.\nHans read the letter over Greta's shoulder. At sixteen, he had received his draft notice. He would report for training in February. He said nothing, but his hands trembled slightly as he held the thin paper. When he finished reading, he walked to the window and stared at the smoke still visible from Christmas morning's raid.\nGreta made her decision. She retrieved a small wooden box from her room, one that had contained her mother's jewelry before Anna sold everything for food money. Inside were her father's previous letters, four of them, describing Camp Crossville conditions. She added the Christmas letter and wrote on the envelope in careful script: \"Propaganda, December 1943.\"\nHer father couldn't have eaten turkey and ice cream while his family huddled in shelters eating turnips. The nation fighting for its survival couldn't afford to feed enemy prisoners luxury meals. The mathematics didn't work. The logic didn't work. Therefore, the letter was false. Greta was eight years old, but she understood the reason. She understood evidence. The evidence showed Allied deception designed to undermine German morale.\nAnna watched her daughter close the box but said nothing. Outside, air raid sirens began their evening wail. The family gathered coats and headed toward the cellar. Greta carried the box with her. Above Stuttgart, the sound of aircraft engines grew louder.\nJanuary through March 1944 brought more letters, each containing claims that deepened Greta's conviction of systematic deception. She began a second journal, separate from the box of letters, titled \"Evidence of Allied Lies.\" In it, she documented every impossibility her father described alongside the reality she lived. The journal became her project, her way of maintaining reason in circumstances that tested comprehension.\nLetter number two arrived on January 18th. Her father described the camp canteen, a store where prisoners could purchase items with wages earned from work details. Coca-Cola cost five cents per bottle. Candy bars, chocolate specifically, cost five cents. Ice cream bars cost ten cents when available during warmer months. Cigarettes, fresh fruit, canned goods, all available for purchase. Her father earned eighty cents daily for agricultural work outside the camp. In a single day's wages, he could buy sixteen Coca-Colas or eight ice cream bars.\nGreta calculated Stuttgart's reality in the journal's left column. Sugar ration: 220 grams monthly when available. January's allocation arrived late, reduced to 180 grams due to transportation difficulties. Chocolate for civilians had ceased production in 1942, diverted entirely to military needs. The military chocolate ration for front-line troops was thirty grams weekly. Her father claimed access to unlimited chocolate bars at five cents each. The comparison was obscene.\nShe wrote in careful script: \"Father claims daily wage buys sixteen chocolate bars. German soldier at front receives thirty grams weekly, approximately one small bar. Father claims greater access than German military. Impossible. Evidence of fabrication.\"\nFebruary brought letter three. Her father mentioned receiving a Red Cross package, standard issue distributed monthly to all prisoners of war. Contents listed: two chocolate bars, instant coffee, canned meat, processed cheese, crackers, cigarettes, soap, and writing paper. Her father wrote that he was saving one chocolate bar to include in a package home, that he wanted Greta to taste American chocolate.\nGreta performed the mathematics. Two chocolate bars in a Red Cross package, approximately 100 grams each, totaling 200 grams. Her family's entire monthly sugar ration was 180 grams when available, 880 grams for four people total. A single Red Cross package contained chocolate equivalent to her personal sugar allocation for an entire month, received by her father monthly as routine prisoner benefit.\nShe documented this in the journal: \"Red Cross package chocolate: 200 grams monthly. Greta sugar ration: 180 grams monthly. Father receives more chocolate as prisoner than daughter receives sugar as civilian. Mathematically demonstrates Allied propaganda objectives.\"\nMarch's letter described work outside Camp Crossville. Her father had been assigned to a labor detail picking crops on Tennessee farms. The farmer, whose name was Henderson, provided lunch for the work crew: sandwiches with ham and cheese, fresh milk, and cookies. After work, the American guards took prisoners into the nearby town, where they purchased ice cream at a drugstore. Her father emphasized this point, seeming to understand its improbability: American guards bought ice cream for German prisoners in a civilian establishment.\nGreta compared this to her reality. Milk ration in Stuttgart: one-quarter liter weekly per person when available. February and March allocations were reduced due to dairy production disruptions. Meat ration: 250 grams weekly, predominantly horsemeat or various unidentifiable processed products. Fresh ham was a memory from before 1941. The idea of a farmer casually providing ham sandwiches to enemy prisoners contradicted every principle of wartime resource management.\nHer journal entry read: \"Father claims farmer gave prisoners ham sandwiches and fresh milk for lunch during agricultural work. German civilian meat ration 250 grams weekly, mostly horsemeat. Milk one-quarter liter weekly. American farmer provides enemy prisoners superior nutrition to German civilian allocation. Logistically impossible if America truly fights total war.\"\nAt school, Greta's teacher, Frau Zimmerman, reinforced her conclusions. The curriculum included detailed instruction on American weakness and industrial chaos. America, Frau Zimmerman explained, was a nation of immigrants without cohesive identity, incapable of sustained sacrifice. American factories produced inferior equipment. American soldiers were soft, undisciplined. The coming year would bring German victory through superior will and organization.\nGreta raised her hand during one lesson. She asked how America could simultaneously be industrially chaotic yet apparently feeding prisoners luxury meals, if such claims were true. Frau Zimmerman praised the question. \"Exactly correct, Greta. The claims are not true. They are propaganda. America cannot feed its own population adequately while fighting a war. The stories of abundance in prison camps are fabrications designed to make you doubt German strength. You must resist such psychological manipulation.\"\nThe teacher's answer satisfied Greta's classmates but created new questions for her. If the letters were fabrications, who benefited? Her father gained nothing from writing lies. The censors on both sides approved the letters. What coordination would be required for systematic deception across hundreds of prison camps?\nAt home, Anna maintained her silence. When Greta asked directly whether father's letters could be true, her mother responded only, \"Your father wouldn't lie to you.\" But she wouldn't confirm or deny the specific claims. Hans, preparing for his February deployment, read the letters without comment. His silence felt different from their mother's, heavier somehow, burdened with implications he wouldn't speak.\nGrandmother dismissed every letter with increasing vehemence. \"Allied tricks. Don't you see? They want you to believe America is strong while Germany starves. The opposite is true. Our strategic retreat in the East is temporary. The new weapons will change everything. Your father writes what they force him to write.\"\nBy late March, Greta had documented seventeen specific impossibilities across four letters. Each letter contained claims that contradicted known facts about resource scarcity, rationing systems, and wartime priorities. The evidence was clear, comprehensive, irrefutable. Her father was either being coerced to write propaganda or had suffered psychological breakdown under captivity stress.\nOn March 28th, a package arrived. Not the chocolate her father promised, but a letter explaining that he had mailed a parcel containing chocolate, coffee, and canned meat purchased with his camp wages. The package apparently never reached Stuttgart, likely lost to bombing damage or confiscated by authorities. Her father's letter expressed disappointment, mentioned that he had gained fifteen pounds since capture, asked whether they had enough food.\nGreta added this to her journal. Her father claimed weight gain. She had lost approximately six pounds since Christmas, her clothes hanging loose despite her mother taking them in twice. The inversion was complete: prisoners gaining weight, civilians losing it. She wrote: \"Final proof of deception. Physical impossibility that prisoner gains weight while free citizens starve.\"\nBut underneath the words, in handwriting she didn't recognize as her own, she added a single question mark.\nJuly 20th, 1944. 0147 hours. The air raid siren's wail cut through Greta's sleep. She lurched from bed, grabbed the wooden box containing her father's letters, and ran for the stairwell. Her mother was already moving, pulling on a coat over her nightgown. Grandmother struggled with her shoes. Hans was gone, deployed in June to France, his letters from the front increasingly brief and dark.\nThe building shook. Not the distant rumble of bombs falling elsewhere, but immediate, violent shaking that threw Greta against the stairwell wall. Plaster dust filled the air. The lights flickered and died. In darkness, eighty-nine people from their building stampeded down the stairs toward the cellar shelter.\nGreta's ears rang from the first explosion. A second blast, closer, felt like a fist striking her chest. She stumbled, nearly dropped the box, clutched it tighter. Her mother's hand found her shoulder, guided her through the cellar door. Inside, bodies pressed together in the dark. Children cried. Someone screamed. The building groaned above them, a sound like a wounded animal.\nThe bombing lasted forty-three minutes. Greta counted seconds between explosions, trying to calculate distance, trying to think about mathematics instead of the ceiling collapsing. At 0230 hours, the all-clear sounded. The cellar door wouldn't open. Something blocked it from the outside. Men pushed together, shoulders against the wood. The door cracked open six inches, then a foot, then wide enough to squeeze through.\nGreta emerged into dawn light filtered through smoke and dust. Their building stood, but the eastern wall had collapsed. The apartments on that side, including theirs, were exposed like a dollhouse cut in half. She could see their kitchen table, still set with empty bowls from last night's soup. The table sat at the edge of a drop into rubble three stories down.\nBy noon, they had salvaged what they could reach safely. Clothes, some kitchen items, Anna's hidden emergency food supply of two cans of beans and a jar of preserves. Everything else was gone or inaccessible. They moved to Grandmother's house in the suburbs that afternoon, carrying their possessions in two suitcases and a canvas bag.\nThe suburb's food distribution system was intact, but the rations were reduced again. The bombing had destroyed warehouses and disrupted transportation. The new allocation: 900 calories daily per person. Greta had been eating approximately 1,200 calories before the raid. The mathematics of starvation were simple. Her body required more than 900 calories to function. The difference would be taken from her flesh.\nLetter number five arrived on August 3rd at Grandmother's address. Her father asked whether they had received the package he mailed in March. He wrote that he was concerned, that the package contained chocolate and coffee worth perhaps two months of his camp wages, that he hoped it had reached them safely. He mentioned, almost as an aside, that he now weighed 183 pounds, fifteen pounds heavier than when captured.\nGreta weighed herself on Grandmother's scale that evening. Seventy-one pounds. She had weighed eighty-two pounds at Christmas. In eight months, she had lost eleven pounds. Her father had gained fifteen pounds in the same period. She was nine years old, increasingly gaunt, her ribs visible through her dress. He was a prisoner of war, gaining weight.\nShe sat with her journal that night, writing the calculation. Father's weight change: plus fifteen pounds. Greta's weight change: minus eleven pounds. Total divergence: twenty-six pounds. The numbers sat on the page like an accusation. But an accusation of what? If the letters were lies, why include weight gain that made the lies harder to believe? If truth, what did it mean that enemies fed prisoners better than Germany fed its children?\nTwo weeks later, her mother found her staring at the journal. Greta had been sitting motionless for an hour, the page open to the weight comparison. Anna sat down beside her daughter and spoke quietly, glancing toward the kitchen where Grandmother was preparing ersatz coffee.\n\"Your father's letters are true,\" Anna said. Her voice was barely above a whisper. \"I didn't want to tell you because it would be harder to bear. But they're true. All of it. The turkey, the ice cream, the chocolate. The Americans really do have that much. They really are feeding prisoners that well.\"\nGreta shook her head. \"It can't be true. The mathematics don't work. If America has unlimited food, unlimited resources, then we can't win. Then the war is already lost. Then everything we're told is lies.\"\n\"Yes,\" Anna said simply.\n\"No.\" Greta closed the journal. \"You're wrong. Father is confused or being forced to write propaganda. The alternative is impossible.\"\nAnna started to respond, then stopped. Footsteps in the hallway. Grandmother approaching. Anna's expression shifted, became neutral, careful. The conversation ended.\nSeptember brought news from France. Hans had been wounded near Falaise, not seriously, but enough to be pulled from the front. His letter described chaos, retreat, American firepower beyond anything imagined. Equipment everywhere, trucks and tanks and aircraft in numbers that made resistance futile. He wrote one sentence that he immediately crossed out, but Greta could still read it through the scribble: \"They have already won.\"\nOn September 15th, Hans arrived home on medical leave. His left arm was bandaged, healing from shrapnel wounds. He had lost weight, his uniform hanging loose. That night, he read their father's letters, all five of them, sitting at Grandmother's kitchen table. He read slowly, carefully, his face expressionless.\nWhen he finished, he looked at Greta. \"If these are true,\" he said, \"we've already lost. The nation that can feed its enemies this well while fighting a war on two continents, that can give ice cream to prisoners, we can't beat that. That kind of wealth, that kind of power, we never had a chance.\"\n\"They're not true,\" Greta said. But her voice wavered.\n\"They're true,\" Hans said. He tapped the letters. \"I've seen what they have. The equipment, the supplies, the casual waste. We're fighting with horses. They have trucks for everything. We count bullets. They fire until barrels melt. These letters are true.\"\nGreta wanted to argue, to show him her journal, her careful documentation of impossibilities. But Hans had been there. Hans had seen American forces firsthand. Hans had nearly died facing them. She said nothing.\nOctober brought another letter. Her father wrote that American newspapers reported Germany retreating on all fronts. He asked whether they were safe. He asked whether they had enough food. He wrote that he worried about them constantly, that being well-fed while his family might be starving was torture worse than any imprisonment.\nThe reversal was complete. The prisoner worried about the free family's survival. Greta read the letter three times, then placed it in the box with the others. She didn't add it to her journal of lies. She didn't know what to call it anymore.\nNovember 1944 through March 1945. The collapse came not suddenly but through accumulation, like water gradually overwhelming a dam. Greta watched her certainties dissolve as the gap between her father's world and her own widened from implausible to undeniable.\nChristmas 1944 arrived with another letter. Her father described his second Christmas in Camp Crossville. Turkey again, even larger than the previous year. Sweet potatoes with marshmallows, a dish Greta had never heard of and couldn't imagine. Cranberry sauce, stuffing, three kinds of pie. Local church groups from nearby towns had donated presents for the German prisoners: playing cards, books, writing paper, bars of soap, chocolate. American civilians, people whose sons were fighting Germans in Europe, had given gifts to enemy soldiers.\nGreta's Christmas 1944 was spent in the cellar. The air raid began at 2100 hours on Christmas Eve and continued intermittently until dawn. No food distribution occurred on Christmas Day due to bombing damage to the central depot. The family ate boiled potato peels and a thin soup made from cabbage leaves. There was no bread. No sugar. No ersatz coffee. The water was brown and had to be boiled twice before drinking.\nThe temperature in the cellar was four degrees Celsius. Greta wore every piece of clothing she owned, three dresses layered over each other, two pairs of socks, her mother's coat wrapped around her like a blanket. She could see her breath. Her fingers were numb. Outside, the city burned.\nHans was gone. Missing since December 16th during fighting in Belgium. The official notice said he was unaccounted for following the Ardennes offensive. No confirmation of death, no confirmation of survival. Anna read the notice without expression, folded it carefully, placed it in a drawer, and continued preparing dinner as if nothing had changed.\nOn January 9th, 1945, a package arrived. Not a letter. An actual parcel, battered and water-stained but intact. American postage. Camp Crossville return address. Inside: three Hershey chocolate bars, a tin of instant coffee, two cans of corned beef.\nThe family gathered around the kitchen table and stared at the items as if they were religious artifacts. Grandmother picked up a chocolate bar, turned it over in her hands, read the English words on the wrapper. She began to cry, deep shaking sobs that bent her forward. Anna placed one hand on her mother's shoulder but said nothing. Greta reached out and touched the chocolate bar. The wrapper crinkled under her finger. It was real. Solid. Actual chocolate from America, mailed by her father from a prison camp.\nAnna portioned the chocolate with a knife, shaving thin slices. One chocolate bar, divided carefully, lasted two weeks. Each person received approximately seven grams daily. Greta would place her daily slice on her tongue and let it melt slowly, making it last as long as possible. The sweetness was almost painful after months of eating nothing sweet. The single chocolate bar contained more calories than their combined weekly rations.\nGreta reopened her journal that night. She turned to a blank page and wrote a new heading: \"Evidence of American Abundance.\" She didn't cross out the previous section titled \"Evidence of Allied Lies.\" She left both, side by side, contradictions preserved.\nUnder the new heading, she began documenting facts. Package received January 9th, 1945. Contents: three chocolate bars, 100 grams each, total 300 grams. One tin instant coffee, approximately 200 grams. Two cans corned beef, 340 grams each, total 680 grams. Combined weight: 1,180 grams. Combined caloric value: approximately 4,200 calories. Equivalent to nearly five days of her current ration allocation.\nShe added newspaper clippings to the journal. Reports of Allied advances, carefully cut from the Völkischer Beobachter despite their propaganda slant. She began correlating military success with industrial capacity. If America could produce enough food to feed 425,000 prisoners generously while supplying armies on two continents while shipping equipment to Britain and the Soviet Union, then German victory had always been impossible. Not military impossibility but mathematical impossibility. The numbers had never worked.\nAt school, Frau Zimmerman still claimed victory was imminent. New weapons, secret preparations, strategic withdrawals that would lead to final triumph. But the teacher's voice had changed. Less certainty, more desperation. Other students whispered during breaks. Greta learned she wasn't the only one receiving letters from family in American camps. The whispered conversations revealed a pattern: fathers and brothers in American captivity ate better than civilians at home, gained weight while families starved, wrote about abundance that seemed impossible until packages arrived proving it true.\nFrau Mueller, their neighbor at Grandmother's house, showed Anna a letter from her son in Camp McCain, Mississippi. Similar descriptions: three meals daily, camp canteen with candy and soft drinks, work for wages, treatment that exceeded Geneva Convention requirements. Frau Mueller's son had been wounded at Kasserine Pass, captured in February 1943. He weighed 163 pounds when captured. His most recent letter mentioned weighing 189 pounds. Twenty-six pounds gained in two years of captivity.\nAnother family on their street received letters from Camp Ruston, Louisiana. Their son wrote that Americans treated German prisoners better than the German Army had treated him during training and deployment. Better food, better medical care, better living conditions. He specifically mentioned that American guards shared cigarettes, that local farmers invited work details to eat lunch with their families, that civilians waved at prison trucks passing through towns.\nThe pattern was undeniable. This wasn't isolated propaganda. This was systematic reality across hundreds of camps, thousands of prisoners, documented in letters that passed through both American and German censorship.\nIn February, Anna revealed something she had hidden for four years. Before the war, she had worked for an import firm handling trade between Germany and America. She had seen production statistics, shipping manifests, industrial capacity reports. She told Greta, quietly while Grandmother was at the market, that American industrial capacity in 1939 had exceeded all European nations combined. That a single American steel plant in Pittsburgh had produced more tonnage than the entire German steel industry. That American automobile factories could be converted to tank production without reducing civilian vehicle output because the scale was so vast.\n\"I knew we would lose,\" Anna said. \"I knew it in 1941 when we declared war on America. You cannot fight that kind of wealth. But saying so would have been treason. So I said nothing.\"\nGreta asked why she was saying it now.\n\"Because the war is ending,\" Anna said. \"And you need to understand what comes next. The Americans will occupy Germany. They will rebuild it. Your father's letters are preparing you for that reality. A nation that feeds its enemies this well during war will not starve us during peace. This is important to understand.\"\nBy March, Stuttgart was being bombed almost nightly. Food distribution had collapsed in several districts. The official ration was 750 calories daily, but actual distribution averaged closer to 500 calories. Greta weighed sixty-three pounds. Her hair was falling out. Her gums bled. She was nine years old and looked like a skeletal child from photographs of famine.\nOn March 15th, a letter arrived. Her father wrote that the war would end soon. That he would return to Germany when released. That they should prepare for how different Germany would look. He wasn't warning about physical destruction, Greta realized. He was warning about the truth. About understanding that everything they had been told was lies. About accepting that Germany had lost not just militarily but in every way that mattered: economically, industrially, ideologically.\nGreta placed the letter in the box with the others. Seventeen letters now, spanning nearly two years. A documentary record of abundance meeting deprivation, of cognitive dissonance gradually resolved into terrible understanding. She closed her journal and wrote one final entry: \"Father was telling the truth. We were wrong about everything.\"\nJune 12th, 1946. Stuttgart Central Station. 1437 hours. Greta stood on the platform with her mother, waiting for the train from processing camps in France. Thirteen months had passed since Germany's surrender. Her father had written that he would arrive on this train, repatriated from American captivity after three years and seventeen days.\nGreta was ten years old now. She had not seen her father since May 1943 when she was seven, a child who believed in German victory and Nazi strength. She had changed from that child into something else. A survivor. A witness to collapse. Someone who weighed sixty-eight pounds and understood that bodies told truths that words could obscure.\nThe train arrived fourteen minutes late, steam hissing from the engine. Men began disembarking, former prisoners of war returning to a country they barely recognized. Greta watched faces, searching for her father. She had studied his pre-war photographs repeatedly, trying to remember his features, but three years had eroded her visual memory. She wasn't certain she would recognize him.\nThen she saw him. Or rather, she saw a man who looked like her father might look if everything had been inverted. He was heavier, substantially heavier than the lean officer in the Afrika Korps photographs. His face was full, his color healthy, his posture straight and strong. He wore American-supplied civilian clothes that fit properly, not the threadbare rags most Germans wore.\nHe saw them simultaneously. His face transformed, collapsed, went from joy to horror in the space of a heartbeat. He was staring at Greta. At what she had become. A skeletal child with hollow eyes and visible ribs and skin stretched tight over bones. The physical manifestation of what three years in Germany had cost.\nFritz Engelmann dropped his bag and ran to his daughter. He fell to his knees and pulled her into an embrace that was gentle, careful, as if afraid she might break. His body shook. He was crying, deep wrenching sobs that came from somewhere beyond language.\n\"I ate like a king while you starved,\" he said into her hair. \"I'm so sorry. I'm so sorry. Forgive me. God forgive me. I ate three meals every day while my little girl starved.\"\nGreta felt his solidity, his weight, his health pressing against her fragility. The inversion was complete and undeniable. The prisoner had thrived. The free family had nearly died. She pulled back and looked at her father's face, studying the evidence of American abundance written in his flesh.\n\"I didn't believe your letters,\" she said. \"I thought they were propaganda. I kept a journal documenting all the lies. I was wrong. You were telling the truth the whole time.\"\nThat evening at Grandmother's house, Greta showed her father the journal. Seventeen letters preserved in chronological order, her annotations filling the margins. The entries tracking her journey from absolute disbelief through doubt to reluctant acceptance to final understanding. Fritz read slowly, turning pages with care, seeing his daughter's intellectual transformation documented in her own handwriting.\nHe came to the entry dated December 28th, 1943: \"Father claims turkey and pie for Christmas. IMPOSSIBLE. Americans cannot have such food. This is propaganda.\" Below it, in different ink, a later addition: \"It was real. They did. I was wrong about everything. G.E., 1946.\"\nFritz looked at his daughter. \"You were eight years old and thinking like a scholar. Analyzing evidence, testing claims, documenting contradictions. You were right to be skeptical. What I described seemed impossible because you couldn't imagine that kind of abundance.\"\nHe opened his bag and removed items carefully wrapped in brown paper. His final Red Cross package, saved and transported across France and Germany specifically for this moment. Inside: one Hershey chocolate bar, kept cool during the journey through careful placement in his bag's center. A tin of instant coffee. A small package of chewing gum. Items that had sustained him and thousands of other prisoners, now brought home as proof and gift.\nGreta held the chocolate bar. It was identical to the ones from the January 1945 package, the ones that had kept them alive during the worst weeks of winter. She read the English words on the wrapper: Hershey's Milk Chocolate. Net weight 1.5 oz. She had never actually seen an intact bar before. The previous ones had been immediately portioned and consumed.\nFritz unwrapped the chewing gum and gave a piece to Greta. She had never experienced chewing gum. The sweetness flooded her mouth, different from chocolate's richness, lighter and somehow more impossible. Sugar that you chewed but didn't swallow, sweetness that lasted and lasted. Luxury so extreme it seemed designed to mock deprivation.\nHer father began describing Camp Crossville. Not the meals this time, but the complete picture. The barracks with electricity and heat and running water. The recreation facilities with volleyball courts and a theater. The library with German books donated by American churches. The educational programs where prisoners could study English or mathematics or engineering. The medical care that exceeded what German soldiers received at the front. The systematic decency that demolished Nazi ideology more effectively than any propaganda program.\nHe showed photographs, small prints he had purchased from the camp photography service using his wages. Pictures of prisoners playing volleyball, the image so casual and comfortable it seemed staged. A photograph of Christmas 1943, men seated at long tables with plates piled with turkey and fixings. A picture of the camp canteen, shelves visible behind the counter stocked with goods. Evidence that couldn't be dismissed as exaggeration or propaganda.\nFritz explained his transformation. How he had arrived believing in German superiority and American chaos. How the first week destroyed that belief through simple observation. How watching Americans casually waste food while maintaining military operations worldwide revealed productive capacity beyond German comprehension. How being treated with dignity by people whose countrymen he had fought against taught him that strength and mercy were not contradictions but complements.\n\"I learned that America's power came from something we never understood,\" he said. \"Not from taking things from conquered peoples, but from producing so much that they could give things away. They defeated us absolutely. Militarily, economically, and morally. And the genius was that they did it by being decent.\"\nThree weeks later, Hans returned. Not from American captivity but from Soviet camps. The contrast was immediate and devastating. Hans weighed 109 pounds, down from 174 at capture. His teeth were loose from scurvy. His skin was gray. He had dysentery that the Soviet camp doctors had treated minimally. He could barely walk without assistance.\nFritz and Hans sat together that first night, two prisoners of war who had experienced opposite ends of treatment spectrum. Fritz well-fed and healthy from American captivity. Hans nearly dead from Soviet captivity. The comparison needed no explanation. Both had been defeated enemies. Only one had been treated as human.\nHans looked at his father's photographs from Camp Crossville. He studied the images of abundance and care and systematic decency. \"You were lucky,\" he finally said. \"The Americans understand something the Soviets don't. Defeating an enemy and destroying an enemy are different things. The Americans defeated us. The Soviets tried to destroy us.\"\nGreta listened to her father and brother, understanding that she had witnessed two different versions of how victors treat the defeated. One version fed prisoners turkey and sent chocolate to their families. The other version starved prisoners and left families to survive however they could. The difference revealed something fundamental about power and its purposes.\nFritz showed Greta one final item from his bag. A letter, yellowed and creased from repeated reading. From a woman named Dorothy Patterson in Cedar Rapids, Iowa. Dorothy had packed his December 1943 Red Cross package, the one that prompted his Christmas letter, the one Greta had refused to believe. Dorothy wrote that she had included extra chocolate \"for your family, hoping they are safe and that this war ends soon.\" A stranger in Iowa, mother of two sons serving in the Pacific, had thought about a German soldier's family and added chocolate.\n\"That woman probably saved your life,\" Fritz said. \"That chocolate kept you alive in January 1945. An enemy you never met cared about whether you survived.\"\nGreta held the letter carefully, this artifact from a different world where enemies sent chocolate to each other's children. She placed it in the journal box with her father's letters, final evidence that the impossible had been real all along.\nThe journal box remained with Greta Engelmann for sixty-three years. Inside, seventeen letters from Camp Crossville, Tennessee, her childhood annotations documenting disbelief and eventual understanding, Dorothy Patterson's letter from Iowa, the wrapper from a Hershey bar saved from January 1945, and photographs of her father among well-fed prisoners playing volleyball while Stuttgart burned. What began as evidence of impossible lies became documentation of how abundance defeats ideology more effectively than weapons.\nBetween 1946 and 1950, the Engelmann family received CARE packages from American organizations every six weeks. Each package contained approximately twenty pounds of food: canned meat, dried milk, flour, sugar, coffee, chocolate. Fritz calculated that American charity organizations sent more food to former enemies in four years than the Reich had provided to its citizens in the final two years of war. The mathematics of generosity revealed systematic difference in national character and capacity.\nFritz worked with American occupation authorities in Stuttgart's reconstruction. His experience in Camp Crossville had taught him American organizational methods, their systematic approach to logistics and resource distribution. He understood that American efficiency came not from authoritarian control but from standardization and mass production. He applied these lessons to rebuilding German infrastructure, became a liaison between American engineers and German work crews, translated not just language but methodology.\nMarshall Plan aid began flowing into West Germany in 1948. Greta, twelve years old, watched trucks arrive carrying food, machinery, raw materials. American money rebuilding the nation that had fought them. She remembered her journal entries from 1943, documenting the mathematical impossibility of American abundance. Now that abundance was reconstructing Germany, proving that the wealth she had refused to believe in was real and could be shared.\nIn 1952, Greta enrolled at the University of Heidelberg. She studied political economy, focusing on post-war reconstruction and the psychology of defeated populations. Her undergraduate thesis examined prisoner of war treatment as re-education methodology. She used her father's letters as primary sources, seventeen documents spanning December 1943 to April 1945, tracking systematic exposure to American abundance and its psychological impact.\nHer research revealed patterns. German prisoners from American camps returned as advocates for Western alliance. Their families, having received packages and letters describing American treatment, became most receptive to Marshall Plan aid and American occupation policies. Statistical analysis showed regions with high American POW return rates accepted reconstruction aid at eighty-nine percent, compared to sixty-four percent in regions with few returned American POWs. The correlation was undeniable. Treatment of prisoners shaped acceptance of former enemies as allies.\nGreta interviewed other POW families across southern Germany. She found dozens of stories matching her own. Children who had refused to believe fathers' letters about abundance, mothers who had stayed silent knowing the truth would be too painful, families transformed by packages of chocolate and coffee mailed from prison camps. Each family's experience was individual, but the pattern was collective. American abundance had defeated Nazi ideology not through propaganda but through demonstration.\nHer doctoral research at Oxford from 1956 to 1960 expanded the analysis. She examined comparative treatment of prisoners across different nations during World War II. Soviet camps, where Hans had nearly died, with mortality rates approaching forty percent. Japanese camps, where Allied prisoners suffered systematic brutality and starvation. German camps, where conditions varied but generally violated Geneva Convention protections. American camps, where prisoners were fed according to the same standards as American troops, often gained weight, and returned home as witnesses to democratic prosperity.\nThe difference revealed fundamental approaches to power. Totalitarian systems viewed defeated enemies as resources to be exploited or obstacles to be eliminated. Democratic systems viewed defeated enemies as potential future allies worth converting through decent treatment. The long-term strategic wisdom of American generosity became apparent during the Cold War, when West Germany became America's strongest European partner specifically because Germans remembered being treated humanely during captivity.\nIn 1965, Greta joined West Germany's Foreign Ministry as an advisor on international relations. She frequently testified before the Bundestag about the importance of the American alliance. She always referenced her childhood journal, her documented journey from disbelief to understanding. She would describe eight-year-old Greta calculating the impossibility of Christmas turkey, nine-year-old Greta weighing sixty-three pounds while her father gained fifteen pounds in captivity, ten-year-old Greta finally holding proof that abundance hadn't been propaganda but systematic reality.\nA documentary filmmaker interviewed Greta in 1985, forty-two years after her father's first letter arrived. She was forty-nine years old, a respected economist and policy advisor. The filmmaker asked about the journal, about refusing to believe her father's descriptions of American prison camp conditions.\n\"I was eight years old and starving,\" Greta said into the camera. \"My father wrote about ice cream. I thought he'd gone insane. I created an entire journal documenting his delusions, using mathematics and logic to prove impossibility. But he wasn't crazy. America really did give ice cream to prisoners while fighting a global war. That's when I understood we hadn't just lost a military conflict. We lost to a completely different conception of power. Power as abundance rather than scarcity. Power as generosity rather than domination. That Christmas turkey I refused to believe in changed how an entire generation of Germans understood America. You cannot hate a nation that fed your father turkey and sent your family chocolate when you were starving. They defeated us absolutely: militarily, economically, and morally. The genius was they did it by being decent.\"\nFritz Engelmann, interviewed separately in 1978 at age sixty-three, addressed the same question about returning from captivity to find his family starved while he had gained weight.\n\"The hardest part of coming home was seeing what my daughter had endured while I ate three meals daily. I gained weight as a prisoner. She nearly died as a free child. That inversion haunted me for years. But Greta taught me something. She kept all my letters, studied them like a scholar, tracked her journey from disbelief to understanding. She transformed personal experience into intellectual framework. My daughter became an expert on power because she refused to believe Christmas turkey was possible until reality forced her to accept it. America won the war with bombs. They won the peace with chocolate.\"\nIn 1995, Greta donated the journal to the German Historical Museum in Berlin. The display case contains seventeen letters, her childhood annotations, photographs from Camp Crossville, the Hershey bar wrapper from 1945, and Dorothy Patterson's letter from Iowa. The museum placard reads: \"How a child's disbelief about enemy treatment became understanding of American power.\"\nThousands of German students view the exhibit annually. They see Greta's entry from December 28th, 1943: \"Father claims turkey and pie for Christmas. IMPOSSIBLE. Americans cannot have such food. This is propaganda.\" They see her 1946 addition below: \"It was real. They did. I was wrong about everything.\"\nThe exhibit represents millions of similar transformations across Germany. Four hundred twenty-five thousand German prisoners returned from American camps, each with stories of abundance and decent treatment. Each became a witness to democratic prosperity. Each influenced family and community understanding of American power. The cumulative impact shaped West Germany's post-war trajectory, created foundation for seventy years of German-American alliance.\nGreta Engelmann-Weber died on March 3rd, 2009, age seventy-three. Her obituary in major German newspapers mentioned her contributions to post-war German foreign policy, her academic work on reconstruction psychology, her role in strengthening transatlantic relations. But the obituary led with different information: \"Greta Engelmann-Weber, the girl who refused to believe her father's letters about Christmas turkey in an American prison camp, who documented her journey from disbelief to understanding in a journal now preserved as historical artifact, passed away Tuesday in Berlin.\"\nThe journal remains on display. Visitors stand before the glass case and read an eight-year-old's careful documentation of impossibilities, her mathematical proofs that American abundance couldn't exist, her gradual acceptance that everything she knew was wrong. They see physical evidence that abundance defeats ideology more effectively than violence. They learn that America won World War II's peace by feeding enemies turkey while their families starved, then sending chocolate to help those families survive, then rebuilding the nation that had fought them.\nThe lesson Greta learned at age eight remains relevant: real power isn't the ability to destroy enemies but the ability to make enemies stop being enemies by treating them better than their own side did. Her father's Christmas turkey taught her more about geopolitics than any textbook. America won with military might but secured victory with ice cream and chocolate. An eight-year-old girl's refusal to believe it was possible became a lifetime understanding that abundance, not scarcity, builds lasting peace.\n\n\n"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
+      "position": [
+        176,
+        -384
+      ],
+      "id": "44da0d93-6569-46a2-8e95-75fc8c3f4182",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "26RHLooOE4eDc1Oj",
+          "name": "Demo"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        -112
+      ],
+      "id": "d243dbd0-82aa-4fe5-b208-9587d84f7d23",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fileId = \"110DShuCe_VNImgI7HaNQiWiGlAySyApug7c_uq_fskg\";        \nconst apiKey = \"AIzaSyCpvd_51AMTb3TlzScEAW5IrjIjIvI_V0k\";\n\n// Google Drive export to text/plain\nconst url =\n  \"https://www.googleapis.com/drive/v3/files/\" +\n  fileId +\n  \"/export?mimeType=text/plain&key=\" +\n  apiKey;\n\nconst response = await this.helpers.httpRequest({\n    method: \"GET\",\n    url,\n    encoding: \"utf8\",    // important: keeps special characters correct\n    json: false          // important: do NOT parse JSON, it's plain text\n});\n\n// response is RAW TEXT (Google Doc content)\nconst text = response;\n\n// Base64 → safe for JSON\nconst text_b64 = Buffer.from(text, \"utf8\").toString(\"base64\");\n\nreturn {\n  doc_text_raw: text,\n  doc_text_b64: text_b64\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -192,
+        -112
+      ],
+      "id": "76d2e0d6-cfe6-40a4-b897-f09735156b27",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://genaipro.vn/api/v1/max/tasks",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDIyMkFBQSIsImtpZCI6Imluc18ydmlCa3pCZzdVUUJ4eW9FTHh4WmN4Q1FWc0MiLCJ0eXAiOiJKV1QifQ.eyJhenAiOiJodHRwczovL2dlbmFpcHJvLnZuIiwiZXhwIjoxNzcxMTcwMDgyLCJpYXQiOjE3NjMzOTQwODIsImlzcyI6Imh0dHBzOi8vY2xlcmsuZ2VuYWlwcm8udm4iLCJqdGkiOiJhOWQ4ZWNiNjg2ZTNlOGJiODYzZiIsIm5iZiI6MTc2MzM5NDA3NywicHVibGljX21ldGFkYXRhIjp7ImNoYXRncHRfYWNjb3VudF9pZCI6IjI2M2E5ZGMxLTdhOWItNGRiZS04MWQzLWVhMTQ2ZDY5M2M3ZiIsInJvbGUiOiJ1c2VyIiwidXNlcl9kYl9pZCI6IjQwOTg4ZGZkLWM5NTMtNGZlYy1hYTgwLTY3NGFkODFlOGI3OSJ9LCJzdWIiOiJ1c2VyXzM1YzBINktvUU5ySFdiYkRaSGd4N1Y4RTQzZSIsInVzZXJuYW1lIjoiam9ibGFtZXJzIn0.T7UVRJJGd-Kt82NA8tEOm3YwqT11K_-uFMXCUfbTCLDnTT_q-_BNEZ1AUmHN1iVvwX7Og9vePd0dxrDHhT0Qw2dpJ4Y1o44t-ZPeFveStP4SrfzeJCGJuHGqblcpTe3ULBM6grdFHtAlwkRj5YMT_jexxTgoGvhA6WMzhk22pY35O11-MARnPOy6-Su546wiS1CfRWIS3FFSLQP3QoQ6TfrS3q0Vz6XtS3VoiX38fxXkUvFAg_rrAOdzxUiqMg83p9_kImY4SfuIQx1Ve0rxjcv_6M6-eUdQE0eEkd8mgdRs_rtUAzV3dKLyJv-A960zJ-EFSrTpOy3pGrqFby4inA"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "text",
+              "value": "={{ $('Code in JavaScript1').item.json.doc_text_raw }}"
+            },
+            {
+              "name": "title ",
+              "value": "My Voiceover "
+            },
+            {
+              "name": "voice_id",
+              "value": "={{ $json.voice_list[0].voice_id }} "
+            },
+            {
+              "name": "model_id",
+              "value": "speech-2.5-hd-preview"
+            },
+            {
+              "name": "language",
+              "value": "English"
+            },
+            {
+              "name": "speed",
+              "value": "1"
+            },
+            {
+              "name": "speed",
+              "value": "0"
+            },
+            {
+              "name": "volume",
+              "value": "1"
+            },
+            {
+              "name": "is_clone",
+              "value": "false"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        544,
+        96
+      ],
+      "id": "f509b0b2-f9af-43d7-be15-28fb40a3cd34",
+      "name": "HTTP Request4"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        []
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request3": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        []
+      ]
+    },
+    "Message a model": {
+      "main": [
+        []
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ace7ae11-2732-4a92-89df-d4bf2a0cef1d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "94b8a61712d5001194402af9f144a7ab8f636d4359aed943b58249dd39c02cb4"
+  },
+  "id": "W5hKavPvl5R03sAk",
+  "tags": []
+}
