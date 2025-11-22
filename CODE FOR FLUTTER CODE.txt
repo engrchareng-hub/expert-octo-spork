@@ -1,0 +1,278 @@
+import 'package:flutter/material.dart';
+import 'package:web_socket_channel/web_socket_channel.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:convert';
+import 'splash_screen.dart';
+import 'crop_data_screen.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: SplashScreen(),
+    );
+  }
+}
+
+class SensorDashboard extends StatefulWidget {
+  @override
+  _SensorDashboardState createState() => _SensorDashboardState();
+}
+
+class _SensorDashboardState extends State<SensorDashboard> {
+  final channel = WebSocketChannel.connect(
+    Uri.parse('ws://192.168.117.46:81'),
+  );
+
+  String temperature = "--";
+  String humidity = "--";
+  String upperSoilMoisture = "--";
+  String lowerSoilMoisture = "--";
+  String growLights = "--";
+  String intakeExhaustFans = "--";
+  String dripSystem = "--";
+  bool isAutomationOn = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadAutomationState(); // Load saved automation state
+    channel.stream.listen((message) {
+      final data = jsonDecode(message);
+      setState(() {
+        temperature = "${data['temperature']} °C";
+        humidity = "${data['humidity']} %";
+        upperSoilMoisture = "${data['upperSoilMoisture']} ";
+        lowerSoilMoisture = "${data['lowerSoilMoisture']} ";
+        growLights = data['growLights'] == 1 ? "ON" : "OFF";
+        intakeExhaustFans = data['fans'] == 1 ? "ON" : "OFF";
+        dripSystem = data['dripSystem'] == 1 ? "ON" : "OFF";
+        isAutomationOn = data['automation'] == 1;
+      });
+    });
+  }
+
+  // ✅ Load Automation State from SharedPreferences
+  Future<void> _loadAutomationState() async {
+    final prefs = await SharedPreferences.getInstance();
+    bool savedAutomationState = prefs.getBool('automation_state') ?? false;
+    setState(() {
+      isAutomationOn = savedAutomationState;
+    });
+
+    // ✅ Send WebSocket command based on saved state
+    String command = savedAutomationState ? "AUTOMATION_ON" : "AUTOMATION_OFF";
+    channel.sink.add(command);
+  }
+
+  // ✅ Save Automation State when toggled
+  Future<void> _saveAutomationState(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('automation_state', value);
+  }
+
+  void toggleAutomation(bool value) {
+    setState(() {
+      isAutomationOn = value;
+      _saveAutomationState(value); // Save state to SharedPreferences
+
+      if (!isAutomationOn) {
+        growLights = "Forced Stop";
+        intakeExhaustFans = "Forced Stop";
+        dripSystem = "Forced Stop";
+      } else {
+        channel.sink.add("REQUEST_STATUS");
+      }
+    });
+
+    String command = isAutomationOn ? "AUTOMATION_ON" : "AUTOMATION_OFF";
+    channel.sink.add(command);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.grey[300],
+      appBar: AppBar(
+        backgroundColor: Colors.green,
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text("VertiGrow Dashboard"),
+            SizedBox(width: 8),
+            Image.asset('assets/images/logo.png', height: 30),
+          ],
+        ),
+      ),
+      body: Padding(
+        padding: EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            // ✅ Automation Toggle
+            Card(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              child: Padding(
+                padding: EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text("Automation", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                    Row(
+                      children: [
+                        Text(
+                          isAutomationOn ? "ON" : "OFF",
+                          style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: isAutomationOn ? Colors.green : Colors.red),
+                        ),
+                        Switch(
+                          value: isAutomationOn,
+                          onChanged: toggleAutomation,
+                          activeColor: Colors.green,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SizedBox(height: 15),
+
+            // ✅ Sensor Cards
+            Expanded(
+              child: ListView(
+                children: [
+                  SensorCard(icon: Icons.thermostat, label: "Temperature", value: temperature, color: Colors.red),
+                  SensorCard(icon: Icons.waves, label: "Humidity", value: humidity, color: Colors.blue),
+                  SensorCard(icon: Icons.opacity, label: "Lower Soil Moisture", value: upperSoilMoisture, color: Colors.brown),
+                  SensorCard(icon: Icons.opacity, label: "Upper Soil Moisture", value: lowerSoilMoisture, color: Colors.brown[700]!),
+                  SensorCard(
+                    icon: Icons.lightbulb,
+                    label: "Grow Lights",
+                    value: isAutomationOn ? growLights : "Forced Stop",
+                    color: Colors.pink,
+                    isOnOff: true,
+                  ),
+                  SensorCard(
+                    icon: Icons.air,
+                    label: "Exhaust Fans",
+                    value: isAutomationOn ? intakeExhaustFans : "Forced Stop",
+                    color: Colors.yellow,
+                    isOnOff: true,
+                  ),
+                  SensorCard(
+                    icon: Icons.air,
+                    label: "Intake Fans",
+                    value: isAutomationOn ? intakeExhaustFans : "Forced Stop",
+                    color: Colors.green,
+                    isOnOff: true,
+                  ),
+                  SensorCard(
+                    icon: Icons.water_drop,
+                    label: "Drip System",
+                    value: isAutomationOn ? dripSystem : "Forced Stop",
+                    color: Colors.blue[900]!,
+                    isOnOff: true,
+                  ),
+                ],
+              ),
+            ),
+
+            // ✅ Buttons
+            SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                ElevatedButton.icon(
+                  onPressed: () {
+                    setState(() {});
+                  },
+                  icon: Icon(Icons.refresh),
+                  label: Text("Refresh Data"),
+                ),
+                ElevatedButton.icon(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => CropDataScreen(
+                          channel: channel,
+                          isAutomationOn: isAutomationOn, // ✅ Pass automation status
+                        ),
+                      ),
+                    );
+                  },
+                  icon: Icon(Icons.grid_view),
+                  label: Text("Crop Data"),
+                ),
+              ],
+            ),
+            SizedBox(height: 10),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    channel.sink.close();
+    super.dispose();
+  }
+}
+
+// ✅ SensorCard Widget
+class SensorCard extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String value;
+  final Color color;
+  final bool isOnOff;
+
+  const SensorCard({
+    Key? key,
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.color,
+    this.isOnOff = false,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 15, horizontal: 16),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                Icon(icon, size: 40, color: color),
+                SizedBox(width: 10),
+                Text(label, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+              ],
+            ),
+            Text(
+              value,
+              style: TextStyle(
+                fontSize: 20,
+                color: isOnOff
+                    ? (value == "ON" ? Colors.green : value == "Forced Stop" ? Colors.orange : Colors.red)
+                    : Colors.black,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

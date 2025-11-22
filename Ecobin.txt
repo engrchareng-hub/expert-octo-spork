@@ -1,0 +1,72 @@
+#include <Servo.h>
+
+#define TRIG_PIN 9   // Ultrasonic Trig pin
+#define ECHO_PIN 10  // Ultrasonic Echo pin
+#define INDUCTIVE_SENSOR_PIN 7 // Inductive Sensor pin
+#define SERVO_PIN 6  // Servo connected to D6
+#define BUZZER_PIN 5 // Buzzer connected to D5
+
+Servo myServo;
+int currentServoPos = 90; // Default servo position at 90°
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+  pinMode(INDUCTIVE_SENSOR_PIN, INPUT);
+  pinMode(BUZZER_PIN, OUTPUT);
+
+  myServo.attach(SERVO_PIN);
+  myServo.write(90); // Set default position
+}
+
+void moveServoWithBuzzer(int targetPos) {
+  if (currentServoPos != targetPos) { // Only move if position is different
+    digitalWrite(BUZZER_PIN, HIGH); // Turn buzzer ON
+    myServo.write(targetPos); // Move to target position
+    delay(1000); // Allow time for movement
+    digitalWrite(BUZZER_PIN, LOW); // Turn buzzer OFF
+    currentServoPos = targetPos; // Update current position
+  }
+}
+
+void moveServoSilently(int targetPos) {
+  if (currentServoPos != targetPos) { // Only move if position is different
+    myServo.write(targetPos); // Move to target position
+    delay(1000); // Allow time for movement
+    currentServoPos = targetPos; // Update current position
+  }
+}
+
+void loop() {
+  long duration;
+  float distance;
+
+  // Measure distance with ultrasonic sensor
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+  duration = pulseIn(ECHO_PIN, HIGH);
+  distance = duration * 0.034 / 2; // Convert time to cm
+
+  // Check if object is within 10cm
+  if (distance <= 3) {  
+    Serial.println("Object detected! Checking material type...");
+
+    // Read inductive sensor
+    if (digitalRead(INDUCTIVE_SENSOR_PIN) == HIGH) {
+      Serial.println("Non-metal detected!");
+      moveServoWithBuzzer(0); // Move to 0° for metal (with buzzer)
+    } else {
+      Serial.println("Metal detected!");
+      moveServoWithBuzzer(180); // Move to 180° for non-metal (with buzzer)
+    }
+
+    delay(500); // Pause for 0.5 seconds before returning to default
+    moveServoSilently(90); // Return to default position (90°) silently
+  }
+
+  delay(500);
+}
